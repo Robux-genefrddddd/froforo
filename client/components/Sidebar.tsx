@@ -284,27 +284,9 @@ export default function Sidebar({
 
       {/* Bottom Section - Plan Card */}
       <div className="px-4 py-3 border-t" style={{ borderColor: "#1A1A1A" }}>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium" style={{ color: "#666666" }}>
-              {user?.plan || "Gratuit"}
-            </p>
-            <p className="text-xs" style={{ color: "#444444" }}>
-              {user?.messageCount || 0}/{user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000)}
-            </p>
-          </div>
-          <div
-            className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{
-              backgroundColor: "rgba(10, 132, 255, 0.08)",
-              border: "1px solid rgba(10, 132, 255, 0.2)",
-            }}
-          >
-            <span className="text-xs font-semibold" style={{ color: "#0A84FF" }}>
-              {Math.round(((user?.messageCount || 0) / (user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000))) * 100)}%
-            </span>
-          </div>
-        </div>
+        <p className="text-xs font-medium" style={{ color: "#666666" }}>
+          {user?.plan || "Gratuit"}
+        </p>
 
         {/* Logout Button */}
         <button
