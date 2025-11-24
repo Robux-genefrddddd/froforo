@@ -272,32 +272,27 @@ export default function Sidebar({
       </div>
 
       {/* Bottom Section - Plan Card */}
-      <div className="px-4 py-4 border-t" style={{ borderColor: "#1A1A1A" }}>
-        <div
-          className="rounded-xl overflow-hidden p-4 text-center transition-all duration-200"
-          style={{
-            backgroundColor: user?.plan === "Gratuit" ? "rgba(10, 132, 255, 0.08)" : "rgba(10, 132, 255, 0.12)",
-            border: "1px solid rgba(10, 132, 255, 0.3)",
-            boxShadow: "0 0 16px rgba(10, 132, 255, 0.15)",
-          }}
-        >
-          <div className="mb-2">
-            <span
-              className="inline-block text-xs font-semibold px-2 py-1 rounded-md"
-              style={{
-                backgroundColor: "rgba(10, 132, 255, 0.2)",
-                color: "#0A84FF",
-              }}
-            >
+      <div className="px-4 py-3 border-t" style={{ borderColor: "#1A1A1A" }}>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-medium" style={{ color: "#666666" }}>
+              {user?.plan || "Gratuit"}
+            </p>
+            <p className="text-xs" style={{ color: "#444444" }}>
               {user?.messageCount || 0}/{user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000)}
+            </p>
+          </div>
+          <div
+            className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
+            style={{
+              backgroundColor: "rgba(10, 132, 255, 0.08)",
+              border: "1px solid rgba(10, 132, 255, 0.2)",
+            }}
+          >
+            <span className="text-xs font-semibold" style={{ color: "#0A84FF" }}>
+              {Math.round(((user?.messageCount || 0) / (user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000))) * 100)}%
             </span>
           </div>
-          <span className="text-sm font-bold block" style={{ color: "#FFFFFF" }}>
-            Plan: {user?.plan || "Gratuit"}
-          </span>
-          <span className="text-xs block mt-1" style={{ color: "#999999" }}>
-            {user?.plan === "Gratuit" ? "Free" : "Premium"}
-          </span>
         </div>
 
         {/* Logout Button */}
