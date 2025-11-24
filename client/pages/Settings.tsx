@@ -61,36 +61,41 @@ export default function Settings() {
     >
       {/* Header */}
       <div
-        className="border-b px-6 py-4 flex items-center justify-between"
-        style={{ backgroundColor: "#000000", borderColor: "#1A1A1A" }}
+        className="border-b px-6 py-3 flex items-center justify-between"
+        style={{ backgroundColor: "#000000", borderColor: "rgba(26, 26, 26, 0.5)" }}
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/")}
-            className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+            className="p-1.5 hover:bg-white/5 rounded-lg transition-colors"
             title="Back to chat"
           >
-            <ArrowLeft size={20} color="#FFFFFF" />
+            <ArrowLeft size={18} color="#FFFFFF" />
           </button>
-          <h1 className="text-2xl font-bold" style={{ color: "#FFFFFF" }}>
+          <h1 className="text-lg font-semibold" style={{ color: "#FFFFFF" }}>
             Settings
           </h1>
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg font-medium text-xs transition-all"
           style={{
-            backgroundColor: "#0A84FF",
-            color: "#FFFFFF",
+            backgroundColor: "transparent",
+            color: "#666666",
+            border: "1px solid rgba(102, 102, 102, 0.3)",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "#0070DD";
+            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+            (e.currentTarget as HTMLElement).style.color = "#FF6B6B";
+            (e.currentTarget as HTMLElement).style.borderColor = "rgba(239, 68, 68, 0.3)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "#0A84FF";
+            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
+            (e.currentTarget as HTMLElement).style.color = "#666666";
+            (e.currentTarget as HTMLElement).style.borderColor = "rgba(102, 102, 102, 0.3)";
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={14} />
           Logout
         </button>
       </div>
