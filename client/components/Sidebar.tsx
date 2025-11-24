@@ -109,12 +109,23 @@ export default function Sidebar({
 
           {/* User Info */}
           <div className="flex-1 min-w-0">
-            <p
-              className="text-sm font-semibold truncate"
-              style={{ color: "#FFFFFF" }}
-            >
-              {user?.name || "User"}
-            </p>
+            <div className="flex items-center gap-2">
+              <p
+                className="text-sm font-semibold truncate"
+                style={{ color: "#FFFFFF" }}
+              >
+                {user?.name || "User"}
+              </p>
+              <span
+                className="text-xs font-medium flex-shrink-0 px-1.5 py-0.5 rounded"
+                style={{
+                  backgroundColor: "rgba(10, 132, 255, 0.15)",
+                  color: "#0A84FF",
+                }}
+              >
+                {Math.round(((user?.messageCount || 0) / (user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000))) * 100)}%
+              </span>
+            </div>
             <p className="text-xs" style={{ color: "#666666" }}>
               {user?.email || "Account"}
             </p>
