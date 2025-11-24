@@ -22,7 +22,7 @@ import {
 } from "@shared/api";
 import { getDeviceFingerprint } from "@/lib/deviceFingerprint";
 
-export type Plan = "Gratuit" | "Classic" | "Pro";
+export type Plan = "Gratuit" | "Plus" | "Entreprise";
 
 export interface User {
   id: string;
