@@ -22,7 +22,7 @@ import {
 } from "@shared/api";
 import { getDeviceFingerprint } from "@/lib/deviceFingerprint";
 
-export type Plan = "Gratuit" | "Classic" | "Pro";
+export type Plan = "Gratuit" | "Plus" | "Entreprise";
 
 export interface User {
   id: string;
@@ -101,16 +101,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
               if (userDoc.exists()) {
                 const userData = userDoc.data();
+                const userPlan = userData.plan || "Gratuit";
+
+                // Calculate message limit based on plan if not in Firebase
+                const getDefaultMessageLimit = (plan: Plan): number => {
+                  switch (plan) {
+                    case "Gratuit":
+                      return 100;
+                    case "Plus":
+                      return 5000;
+                    case "Entreprise":
+                      return 100000;
+                    default:
+                      return 100;
+                  }
+                };
+
                 const newUser: User = {
                   id: firebaseUser.uid,
                   name: userData.name,
                   email: firebaseUser.email || "",
-                  plan: userData.plan || "Gratuit",
+                  plan: userPlan as Plan,
                   isBanned: userData.isBanned || false,
                   isSuspended: userData.isSuspended || false,
                   avatar: userData.avatar || "👤",
                   avatarType: userData.avatarType || "emoji",
                   messageCount: userData.messageCount || 0,
+                  messageLimit:
+                    userData.messageLimit ||
+                    getDefaultMessageLimit(userPlan as Plan),
                 };
                 setUser(newUser);
 
@@ -314,11 +333,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       setError(null);
-      // Update user plan in Firestore
-      await setDoc(doc(db, "users", user.id), { plan }, { merge: true });
+      // Calculate message limit based on plan
+      const messageLimitMap: Record<Plan, number> = {
+        Gratuit: 100,
+        Plus: 5000,
+        Entreprise: 100000,
+      };
+
+      const messageLimit = messageLimitMap[plan];
+
+      // Update user plan in Firestore with messageLimit
+      await setDoc(
+        doc(db, "users", user.id),
+        { plan, messageLimit, messageCount: user.messageCount || 0 },
+        { merge: true },
+      );
 
       // Update local state
-      setUser({ ...user, plan });
+      setUser({ ...user, plan, messageLimit });
     } catch (err) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to update plan";
@@ -337,7 +369,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       await setDoc(
         doc(db, "users", user.id),
-        { avatar, avatarType: type },
+        { avatar, avatarType: type, plan: user.plan },
         { merge: true },
       );
       setUser({ ...user, avatar, avatarType: type });
@@ -384,19 +416,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setWarnings(licenseData.warnings || []);
           setAlerts(licenseData.alerts || []);
           setMaintenanceMode(licenseData.maintenanceMode || false);
-          setUser((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  messageCount: licenseData.messageCount,
-                  messageLimit: licenseData.messageLimit,
-                  expiresAt: licenseData.expiresAt,
-                  plan: licenseData.plan || prev.plan,
-                  isBanned: licenseData.isBanned,
-                  isSuspended: licenseData.isSuspended,
-                }
-              : null,
-          );
+          setUser((prev) => {
+            if (!prev) return null;
+
+            // Only update plan if license explicitly provides a non-default plan
+            // This prevents "Gratuit" default from overwriting actual plans
+            let updatedPlan = prev.plan;
+            if (licenseData.plan && licenseData.plan !== "Gratuit") {
+              updatedPlan = licenseData.plan;
+            }
+
+            return {
+              ...prev,
+              messageCount: licenseData.messageCount,
+              messageLimit: licenseData.messageLimit,
+              expiresAt: licenseData.expiresAt,
+              plan: updatedPlan,
+              isBanned: licenseData.isBanned,
+              isSuspended: licenseData.isSuspended,
+            };
+          });
         }
         return licenseData;
       } catch (err) {

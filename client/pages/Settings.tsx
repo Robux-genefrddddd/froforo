@@ -36,23 +36,49 @@ export default function Settings() {
         return "#FF9500";
       case "Entreprise":
         return "#34C759";
+      case "Pro":
+        return "#FF9500";
+      case "Classic":
+        return "#34C759";
       default:
-        return "#888888";
+        return "#0A84FF";
     }
   };
 
   const getPlanDescription = (plan: string) => {
     switch (plan) {
       case "Gratuit":
-        return "Free plan with 100 messages per month";
+        return "100 messages per month";
       case "Plus":
-        return "Unlimited messages and priority support";
+      case "Classic":
+        return "10,000 messages per month";
       case "Entreprise":
-        return "Enterprise plan with dedicated support";
+      case "Pro":
+        return "Unlimited messages";
       default:
         return "Unknown plan";
     }
   };
+
+  const getPlanMessageLimit = (plan: string): number => {
+    switch (plan) {
+      case "Gratuit":
+        return 100;
+      case "Plus":
+        return 5000;
+      case "Entreprise":
+        return 100000;
+      default:
+        return 100;
+    }
+  };
+
+  const messageLimit =
+    user?.messageLimit || getPlanMessageLimit(user?.plan || "Gratuit");
+  const messagePercentage = Math.min(
+    ((user?.messageCount || 0) / messageLimit) * 100,
+    100,
+  );
 
   return (
     <div
@@ -61,250 +87,213 @@ export default function Settings() {
     >
       {/* Header */}
       <div
-        className="border-b px-6 py-4 flex items-center justify-between"
-        style={{ backgroundColor: "#000000", borderColor: "#1A1A1A" }}
+        className="border-b px-6 py-3 flex items-center justify-between"
+        style={{
+          backgroundColor: "#000000",
+          borderColor: "rgba(26, 26, 26, 0.5)",
+        }}
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/")}
-            className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+            className="p-1.5 hover:bg-white/5 rounded-lg transition-colors"
             title="Back to chat"
           >
-            <ArrowLeft size={20} color="#FFFFFF" />
+            <ArrowLeft size={18} color="#FFFFFF" />
           </button>
-          <h1 className="text-2xl font-bold" style={{ color: "#FFFFFF" }}>
+          <h1 className="text-lg font-semibold" style={{ color: "#FFFFFF" }}>
             Settings
           </h1>
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg font-medium text-xs transition-all"
           style={{
-            backgroundColor: "#0A84FF",
-            color: "#FFFFFF",
+            backgroundColor: "transparent",
+            color: "#666666",
+            border: "1px solid rgba(102, 102, 102, 0.3)",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "#0070DD";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "rgba(239, 68, 68, 0.1)";
+            (e.currentTarget as HTMLElement).style.color = "#FF6B6B";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(239, 68, 68, 0.3)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "#0A84FF";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "transparent";
+            (e.currentTarget as HTMLElement).style.color = "#666666";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(102, 102, 102, 0.3)";
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={14} />
           Logout
         </button>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 p-8">
-        <div className="max-w-2xl mx-auto space-y-8">
-          {/* Account Information */}
-          <section
-            className="rounded-lg p-6 border"
+      <div className="flex-1 p-6">
+        <div className="max-w-lg mx-auto space-y-4">
+          {/* Account Card */}
+          <div
+            className="rounded-lg p-4 border"
             style={{
               backgroundColor: "#0D0D0D",
-              borderColor: "#1A1A1A",
+              borderColor: "rgba(26, 26, 26, 0.8)",
             }}
           >
-            <h2 className="text-xl font-bold mb-6" style={{ color: "#FFFFFF" }}>
-              Account Information
-            </h2>
-
-            <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
               <div>
                 <p
-                  className="text-sm font-medium mb-2"
-                  style={{ color: "#888888" }}
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#666666" }}
                 >
                   Name
                 </p>
                 <p
-                  className="text-lg font-semibold"
+                  className="text-sm font-semibold truncate"
                   style={{ color: "#FFFFFF" }}
                 >
-                  {user?.name || "Not set"}
+                  {user?.name || "—"}
                 </p>
               </div>
-
               <div>
                 <p
-                  className="text-sm font-medium mb-2"
-                  style={{ color: "#888888" }}
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#666666" }}
                 >
                   Email
                 </p>
                 <p
-                  className="text-lg font-semibold"
-                  style={{ color: "#FFFFFF" }}
+                  className="text-xs font-semibold truncate"
+                  style={{ color: "#AAAAAA" }}
                 >
                   {user?.email}
                 </p>
               </div>
-
-              <div>
-                <p
-                  className="text-sm font-medium mb-2"
-                  style={{ color: "#888888" }}
-                >
-                  Member Since
-                </p>
-                <p
-                  className="text-lg font-semibold"
-                  style={{ color: "#FFFFFF" }}
-                >
-                  {new Date().toLocaleDateString()}
-                </p>
-              </div>
             </div>
-          </section>
+          </div>
 
-          {/* Plan Information */}
-          <section
-            className="rounded-lg p-6 border"
+          {/* Plan Card */}
+          <div
+            className="rounded-lg p-4 border"
             style={{
-              backgroundColor: "#0D0D0D",
-              borderColor: "#1A1A1A",
+              backgroundColor: "rgba(10, 132, 255, 0.08)",
+              borderColor: getPlanColor(user?.plan || ""),
             }}
           >
-            <h2 className="text-xl font-bold mb-6" style={{ color: "#FFFFFF" }}>
-              Current Plan
-            </h2>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <p
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#888888" }}
+                >
+                  Plan
+                </p>
+                <h3
+                  className="text-base font-bold"
+                  style={{ color: getPlanColor(user?.plan || "") }}
+                >
+                  {user?.plan || "Unknown"}
+                </h3>
+              </div>
+            </div>
+            <p className="text-xs mb-3" style={{ color: "#888888" }}>
+              {getPlanDescription(user?.plan || "")}
+            </p>
 
+            {/* Usage Bar */}
             <div
-              className="rounded-lg p-6 mb-6 border-2"
+              className="pt-3 border-t"
+              style={{ borderColor: "rgba(255,255,255,0.05)" }}
+            >
+              <p
+                className="text-xs font-medium mb-2"
+                style={{ color: "#FFFFFF" }}
+              >
+                {user?.messageCount || 0} / {messageLimit} messages
+              </p>
+              <div className="w-full bg-gray-800/50 rounded-full h-1.5">
+                <div
+                  className="h-1.5 rounded-full transition-all duration-300"
+                  style={{
+                    width: `${messagePercentage}%`,
+                    backgroundColor:
+                      messagePercentage > 80 ? "#FF6B6B" : "#0A84FF",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Upgrade Button */}
+          {user?.plan === "Gratuit" && (
+            <button
+              onClick={() => setLicenseDialogOpen(true)}
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-sm transition-all border"
               style={{
-                backgroundColor: "#1A1A1A",
-                borderColor: getPlanColor(user?.plan || ""),
+                backgroundColor: "rgba(10, 132, 255, 0.12)",
+                color: "#0A84FF",
+                borderColor: "rgba(10, 132, 255, 0.3)",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.backgroundColor =
+                  "rgba(10, 132, 255, 0.2)";
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(10, 132, 255, 0.5)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.backgroundColor =
+                  "rgba(10, 132, 255, 0.12)";
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(10, 132, 255, 0.3)";
               }}
             >
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p
-                    className="text-sm font-medium mb-1"
-                    style={{ color: "#888888" }}
-                  >
-                    Your Plan
-                  </p>
-                  <h3
-                    className="text-2xl font-bold"
-                    style={{ color: getPlanColor(user?.plan || "") }}
-                  >
-                    {user?.plan || "Unknown"}
-                  </h3>
-                </div>
-                {user?.plan !== "Gratuit" && (
-                  <Zap
-                    size={32}
-                    style={{ color: getPlanColor(user?.plan || "") }}
-                  />
-                )}
-              </div>
-
-              <p style={{ color: "#888888" }}>
-                {getPlanDescription(user?.plan || "")}
-              </p>
-            </div>
-
-            {/* Usage Info for Free Plan */}
-            {user?.plan === "Gratuit" && (
-              <div
-                className="rounded-lg p-4 mb-6"
-                style={{
-                  backgroundColor: "#1A1A1A",
-                  borderLeft: "4px solid #0A84FF",
-                }}
-              >
-                <p className="font-semibold mb-2" style={{ color: "#FFFFFF" }}>
-                  Message Usage
-                </p>
-                <div className="w-full bg-gray-700 rounded-full h-2 mb-2">
-                  <div
-                    className="h-2 rounded-full transition-all"
-                    style={{
-                      width: `${Math.min(
-                        ((user?.messageCount || 0) / 100) * 100,
-                        100,
-                      )}%`,
-                      backgroundColor: "#0A84FF",
-                    }}
-                  />
-                </div>
-                <p style={{ color: "#888888" }}>
-                  {user?.messageCount || 0} / 100 messages used
-                </p>
-              </div>
-            )}
-
-            {/* Upgrade Button */}
-            {user?.plan === "Gratuit" && (
-              <button
-                onClick={() => setLicenseDialogOpen(true)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-semibold transition-colors"
-                style={{
-                  backgroundColor: "#FF9500",
-                  color: "#FFFFFF",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "#FF8C00";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "#FF9500";
-                }}
-              >
-                <Zap size={20} />
-                Upgrade to Premium
-              </button>
-            )}
-          </section>
+              <Zap size={16} />
+              Upgrade Plan
+            </button>
+          )}
 
           {/* License Information */}
           {user?.licenseKey && (
-            <section
-              className="rounded-lg p-6 border"
+            <div
+              className="rounded-lg p-4 border"
               style={{
                 backgroundColor: "#0D0D0D",
-                borderColor: "#1A1A1A",
+                borderColor: "rgba(26, 26, 26, 0.8)",
               }}
             >
-              <h2
-                className="text-xl font-bold mb-6"
-                style={{ color: "#FFFFFF" }}
+              <p
+                className="text-xs font-medium mb-2"
+                style={{ color: "#666666" }}
               >
-                License Information
-              </h2>
-
-              <div
-                className="rounded-lg p-4 mb-4"
-                style={{ backgroundColor: "#1A1A1A" }}
-              >
-                <p
-                  className="text-sm font-medium mb-2"
-                  style={{ color: "#888888" }}
+                License Key
+              </p>
+              <div className="flex items-center gap-2">
+                <code
+                  className="flex-1 px-3 py-2 rounded text-xs"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.03)",
+                    color: "#0A84FF",
+                    wordBreak: "break-all",
+                  }}
                 >
-                  License Key
-                </p>
-                <div className="flex items-center gap-2">
-                  <code
-                    className="flex-1 px-3 py-2 rounded bg-gray-800 text-sm"
-                    style={{ color: "#0A84FF" }}
-                  >
-                    {user.licenseKey}
-                  </code>
-                  <button
-                    onClick={handleCopyLicenseKey}
-                    className="p-2 hover:bg-gray-700 rounded transition-colors"
-                  >
-                    {copied ? (
-                      <Check size={20} className="text-green-400" />
-                    ) : (
-                      <Copy size={20} style={{ color: "#888888" }} />
-                    )}
-                  </button>
-                </div>
+                  {user.licenseKey}
+                </code>
+                <button
+                  onClick={handleCopyLicenseKey}
+                  className="p-2 hover:bg-white/5 rounded transition-colors flex-shrink-0"
+                >
+                  {copied ? (
+                    <Check size={16} style={{ color: "#34C759" }} />
+                  ) : (
+                    <Copy size={16} style={{ color: "#666666" }} />
+                  )}
+                </button>
               </div>
-            </section>
+            </div>
           )}
         </div>
       </div>
