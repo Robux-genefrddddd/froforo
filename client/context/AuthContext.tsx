@@ -111,6 +111,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                   avatar: userData.avatar || "👤",
                   avatarType: userData.avatarType || "emoji",
                   messageCount: userData.messageCount || 0,
+                  messageLimit: userData.messageLimit || 100,
                 };
                 setUser(newUser);
 
