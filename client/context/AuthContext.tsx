@@ -108,9 +108,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                   switch (plan) {
                     case "Gratuit":
                       return 100;
-                    case "Classic":
+                    case "Plus":
                       return 5000;
-                    case "Pro":
+                    case "Entreprise":
                       return 100000;
                     default:
                       return 100;
