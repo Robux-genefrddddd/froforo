@@ -384,19 +384,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setWarnings(licenseData.warnings || []);
           setAlerts(licenseData.alerts || []);
           setMaintenanceMode(licenseData.maintenanceMode || false);
-          setUser((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  messageCount: licenseData.messageCount,
-                  messageLimit: licenseData.messageLimit,
-                  expiresAt: licenseData.expiresAt,
-                  plan: licenseData.plan || prev.plan,
-                  isBanned: licenseData.isBanned,
-                  isSuspended: licenseData.isSuspended,
-                }
-              : null,
-          );
+          setUser((prev) => {
+            if (!prev) return null;
+
+            // Only update plan if license explicitly provides a non-default plan
+            // This prevents "Gratuit" default from overwriting actual plans
+            let updatedPlan = prev.plan;
+            if (licenseData.plan && licenseData.plan !== "Gratuit") {
+              updatedPlan = licenseData.plan;
+            }
+
+            return {
+              ...prev,
+              messageCount: licenseData.messageCount,
+              messageLimit: licenseData.messageLimit,
+              expiresAt: licenseData.expiresAt,
+              plan: updatedPlan,
+              isBanned: licenseData.isBanned,
+              isSuspended: licenseData.isSuspended,
+            };
+          });
         }
         return licenseData;
       } catch (err) {
