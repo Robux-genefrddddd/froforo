@@ -101,17 +101,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
               if (userDoc.exists()) {
                 const userData = userDoc.data();
+                const userPlan = userData.plan || "Gratuit";
+
+                // Calculate message limit based on plan if not in Firebase
+                const getDefaultMessageLimit = (plan: Plan): number => {
+                  switch (plan) {
+                    case "Gratuit":
+                      return 100;
+                    case "Classic":
+                      return 5000;
+                    case "Pro":
+                      return 100000;
+                    default:
+                      return 100;
+                  }
+                };
+
                 const newUser: User = {
                   id: firebaseUser.uid,
                   name: userData.name,
                   email: firebaseUser.email || "",
-                  plan: userData.plan || "Gratuit",
+                  plan: userPlan as Plan,
                   isBanned: userData.isBanned || false,
                   isSuspended: userData.isSuspended || false,
                   avatar: userData.avatar || "👤",
                   avatarType: userData.avatarType || "emoji",
                   messageCount: userData.messageCount || 0,
-                  messageLimit: userData.messageLimit || 100,
+                  messageLimit: userData.messageLimit || getDefaultMessageLimit(userPlan as Plan),
                 };
                 setUser(newUser);
 
