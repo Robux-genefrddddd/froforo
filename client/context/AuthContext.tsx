@@ -334,8 +334,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Calculate message limit based on plan
       const messageLimitMap: Record<Plan, number> = {
         "Gratuit": 100,
-        "Classic": 5000,
-        "Pro": 100000,
+        "Plus": 5000,
+        "Entreprise": 100000,
       };
 
       const messageLimit = messageLimitMap[plan];
