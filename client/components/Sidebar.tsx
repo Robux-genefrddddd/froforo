@@ -282,22 +282,39 @@ export default function Sidebar({
         </div>
       </div>
 
-      {/* Bottom Section - Plan Card */}
-      <div className="px-4 py-3 border-t" style={{ borderColor: "#1A1A1A" }}>
-        <p className="text-xs font-medium" style={{ color: "#666666" }}>
+      {/* Bottom Section - Plan & Logout */}
+      <div className="px-4 py-4 border-t" style={{ borderColor: "#1A1A1A" }}>
+        {/* Plan Badge */}
+        <div
+          className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium mb-3"
+          style={{
+            backgroundColor: "rgba(10, 132, 255, 0.1)",
+            color: "#0A84FF",
+            border: "1px solid rgba(10, 132, 255, 0.2)",
+          }}
+        >
           {user?.plan || "Gratuit"}
-        </p>
+        </div>
 
         {/* Logout Button */}
         <button
           onClick={handleLogout}
-          className="w-full mt-3 flex items-center gap-3 px-4 py-2.5 text-left rounded-lg transition-colors duration-200 text-sm font-medium"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 text-xs font-medium group hover:gap-3"
           style={{
-            color: "#EF4444",
+            color: "#666666",
             backgroundColor: "transparent",
+            border: "1px solid rgba(255, 255, 255, 0.05)",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255, 255, 255, 0.03)";
+            (e.currentTarget as HTMLElement).style.color = "#999999";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
+            (e.currentTarget as HTMLElement).style.color = "#666666";
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={16} />
           <span>Déconnexion</span>
         </button>
       </div>
