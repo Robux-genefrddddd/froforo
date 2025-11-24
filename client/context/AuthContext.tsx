@@ -314,11 +314,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       setError(null);
-      // Update user plan in Firestore
-      await setDoc(doc(db, "users", user.id), { plan }, { merge: true });
+      // Calculate message limit based on plan
+      const messageLimitMap: Record<Plan, number> = {
+        "Gratuit": 100,
+        "Classic": 10000,
+        "Pro": 100000,
+      };
+
+      const messageLimit = messageLimitMap[plan];
+
+      // Update user plan in Firestore with messageLimit
+      await setDoc(
+        doc(db, "users", user.id),
+        { plan, messageLimit, messageCount: user.messageCount || 0 },
+        { merge: true }
+      );
 
       // Update local state
-      setUser({ ...user, plan });
+      setUser({ ...user, plan, messageLimit });
     } catch (err) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to update plan";
