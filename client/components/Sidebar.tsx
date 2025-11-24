@@ -76,17 +76,18 @@ export default function Sidebar({
     >
       {/* Header Section - User Profile */}
       <div className="px-6 py-6 border-b" style={{ borderColor: "#1A1A1A" }}>
-        <div className="flex items-center gap-4">
+        <button
+          onClick={() => setShowAvatarModal(true)}
+          className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-all duration-200 group"
+          title="Click to customize avatar"
+        >
           {/* Avatar */}
-          <button
-            onClick={() => setShowAvatarModal(true)}
-            className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition-transform hover:scale-110 relative group overflow-hidden"
+          <div
+            className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform group-hover:scale-105 relative overflow-hidden"
             style={{
               backgroundColor: "#1A1A1A",
-              border: "2px solid #0A84FF",
-              boxShadow: "0 0 10px rgba(10, 132, 255, 0.2)",
+              border: "1.5px solid rgba(10, 132, 255, 0.4)",
             }}
-            title="Click to customize avatar"
           >
             {user?.avatarType === "image" || user?.avatarType === "url" ? (
               <img
@@ -97,40 +98,32 @@ export default function Sidebar({
             ) : (
               user?.avatar || "👤"
             )}
-            <div
-              className="absolute inset-0 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-              style={{
-                backgroundColor: "rgba(10, 132, 255, 0.2)",
-              }}
-            >
-              <Settings size={16} style={{ color: "#0A84FF" }} />
-            </div>
-          </button>
+          </div>
 
           {/* User Info */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 text-left">
+            <div className="flex items-center gap-1.5">
               <p
-                className="text-sm font-semibold truncate"
+                className="text-xs font-semibold truncate"
                 style={{ color: "#FFFFFF" }}
               >
                 {user?.name || "User"}
               </p>
               <span
-                className="text-xs font-medium flex-shrink-0 px-1.5 py-0.5 rounded"
+                className="text-xs font-medium flex-shrink-0 px-1 py-0.5 rounded"
                 style={{
-                  backgroundColor: "rgba(10, 132, 255, 0.15)",
+                  backgroundColor: "rgba(10, 132, 255, 0.12)",
                   color: "#0A84FF",
                 }}
               >
                 {Math.round(((user?.messageCount || 0) / (user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000))) * 100)}%
               </span>
             </div>
-            <p className="text-xs" style={{ color: "#666666" }}>
+            <p className="text-xs" style={{ color: "#555555" }}>
               {user?.email || "Account"}
             </p>
           </div>
-        </div>
+        </button>
 
         {/* New Conversation Button */}
         <button
