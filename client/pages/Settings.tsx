@@ -65,10 +65,8 @@ export default function Settings() {
       case "Gratuit":
         return 100;
       case "Plus":
-      case "Classic":
         return 5000;
       case "Entreprise":
-      case "Pro":
         return 100000;
       default:
         return 100;
