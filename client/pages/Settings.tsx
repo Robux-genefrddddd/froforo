@@ -60,7 +60,22 @@ export default function Settings() {
     }
   };
 
-  const messageLimit = user?.messageLimit || (user?.plan === "Gratuit" ? 100 : 10000);
+  const getPlanMessageLimit = (plan: string): number => {
+    switch (plan) {
+      case "Gratuit":
+        return 100;
+      case "Plus":
+      case "Classic":
+        return 5000;
+      case "Entreprise":
+      case "Pro":
+        return 100000;
+      default:
+        return 100;
+    }
+  };
+
+  const messageLimit = user?.messageLimit || getPlanMessageLimit(user?.plan || "Gratuit");
   const messagePercentage = Math.min(
     ((user?.messageCount || 0) / messageLimit) * 100,
     100
@@ -157,13 +172,10 @@ export default function Settings() {
                   Plan
                 </p>
                 <h3
-                  className="text-base font-bold flex items-center gap-2"
+                  className="text-base font-bold"
                   style={{ color: getPlanColor(user?.plan || "") }}
                 >
                   {user?.plan || "Unknown"}
-                  {user?.plan !== "Gratuit" && (
-                    <Zap size={16} style={{ color: getPlanColor(user?.plan || "") }} />
-                  )}
                 </h3>
               </div>
             </div>
