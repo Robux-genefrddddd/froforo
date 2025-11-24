@@ -128,14 +128,22 @@ export default function Sidebar({
         {/* New Conversation Button */}
         <button
           onClick={onNewConversation}
-          className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 text-sm rounded-lg transition-all duration-200 font-semibold"
+          className="w-full mt-3 flex items-center justify-center gap-2 px-3 py-2.5 text-xs rounded-lg transition-all duration-200 font-medium group hover:gap-3"
           style={{
-            backgroundColor: "#0A84FF",
-            color: "#FFFFFF",
-            boxShadow: "0 0 15px rgba(10, 132, 255, 0.3)",
+            backgroundColor: "rgba(10, 132, 255, 0.1)",
+            color: "#0A84FF",
+            border: "1px solid rgba(10, 132, 255, 0.2)",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(10, 132, 255, 0.15)";
+            (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.4)";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(10, 132, 255, 0.1)";
+            (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.2)";
           }}
         >
-          <Plus size={18} />
+          <Plus size={16} />
           Nouvelle Conversation
         </button>
       </div>
