@@ -337,7 +337,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       await setDoc(
         doc(db, "users", user.id),
-        { avatar, avatarType: type },
+        { avatar, avatarType: type, plan: user.plan },
         { merge: true },
       );
       setUser({ ...user, avatar, avatarType: type });
