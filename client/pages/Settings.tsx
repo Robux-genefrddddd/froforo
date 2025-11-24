@@ -73,10 +73,11 @@ export default function Settings() {
     }
   };
 
-  const messageLimit = user?.messageLimit || getPlanMessageLimit(user?.plan || "Gratuit");
+  const messageLimit =
+    user?.messageLimit || getPlanMessageLimit(user?.plan || "Gratuit");
   const messagePercentage = Math.min(
     ((user?.messageCount || 0) / messageLimit) * 100,
-    100
+    100,
   );
 
   return (
@@ -87,7 +88,10 @@ export default function Settings() {
       {/* Header */}
       <div
         className="border-b px-6 py-3 flex items-center justify-between"
-        style={{ backgroundColor: "#000000", borderColor: "rgba(26, 26, 26, 0.5)" }}
+        style={{
+          backgroundColor: "#000000",
+          borderColor: "rgba(26, 26, 26, 0.5)",
+        }}
       >
         <div className="flex items-center gap-3">
           <button
@@ -110,14 +114,18 @@ export default function Settings() {
             border: "1px solid rgba(102, 102, 102, 0.3)",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "rgba(239, 68, 68, 0.1)";
             (e.currentTarget as HTMLElement).style.color = "#FF6B6B";
-            (e.currentTarget as HTMLElement).style.borderColor = "rgba(239, 68, 68, 0.3)";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(239, 68, 68, 0.3)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "transparent";
             (e.currentTarget as HTMLElement).style.color = "#666666";
-            (e.currentTarget as HTMLElement).style.borderColor = "rgba(102, 102, 102, 0.3)";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(102, 102, 102, 0.3)";
           }}
         >
           <LogOut size={14} />
@@ -138,18 +146,30 @@ export default function Settings() {
           >
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs font-medium mb-1" style={{ color: "#666666" }}>
+                <p
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#666666" }}
+                >
                   Name
                 </p>
-                <p className="text-sm font-semibold truncate" style={{ color: "#FFFFFF" }}>
+                <p
+                  className="text-sm font-semibold truncate"
+                  style={{ color: "#FFFFFF" }}
+                >
                   {user?.name || "—"}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium mb-1" style={{ color: "#666666" }}>
+                <p
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#666666" }}
+                >
                   Email
                 </p>
-                <p className="text-xs font-semibold truncate" style={{ color: "#AAAAAA" }}>
+                <p
+                  className="text-xs font-semibold truncate"
+                  style={{ color: "#AAAAAA" }}
+                >
                   {user?.email}
                 </p>
               </div>
@@ -166,7 +186,10 @@ export default function Settings() {
           >
             <div className="flex items-center justify-between mb-3">
               <div>
-                <p className="text-xs font-medium mb-1" style={{ color: "#888888" }}>
+                <p
+                  className="text-xs font-medium mb-1"
+                  style={{ color: "#888888" }}
+                >
                   Plan
                 </p>
                 <h3
@@ -182,8 +205,14 @@ export default function Settings() {
             </p>
 
             {/* Usage Bar */}
-            <div className="pt-3 border-t" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
-              <p className="text-xs font-medium mb-2" style={{ color: "#FFFFFF" }}>
+            <div
+              className="pt-3 border-t"
+              style={{ borderColor: "rgba(255,255,255,0.05)" }}
+            >
+              <p
+                className="text-xs font-medium mb-2"
+                style={{ color: "#FFFFFF" }}
+              >
                 {user?.messageCount || 0} / {messageLimit} messages
               </p>
               <div className="w-full bg-gray-800/50 rounded-full h-1.5">
@@ -191,7 +220,8 @@ export default function Settings() {
                   className="h-1.5 rounded-full transition-all duration-300"
                   style={{
                     width: `${messagePercentage}%`,
-                    backgroundColor: messagePercentage > 80 ? "#FF6B6B" : "#0A84FF",
+                    backgroundColor:
+                      messagePercentage > 80 ? "#FF6B6B" : "#0A84FF",
                   }}
                 />
               </div>
@@ -211,12 +241,14 @@ export default function Settings() {
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.backgroundColor =
                   "rgba(10, 132, 255, 0.2)";
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.5)";
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(10, 132, 255, 0.5)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.backgroundColor =
                   "rgba(10, 132, 255, 0.12)";
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.3)";
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(10, 132, 255, 0.3)";
               }}
             >
               <Zap size={16} />
@@ -233,7 +265,10 @@ export default function Settings() {
                 borderColor: "rgba(26, 26, 26, 0.8)",
               }}
             >
-              <p className="text-xs font-medium mb-2" style={{ color: "#666666" }}>
+              <p
+                className="text-xs font-medium mb-2"
+                style={{ color: "#666666" }}
+              >
                 License Key
               </p>
               <div className="flex items-center gap-2">

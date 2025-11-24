@@ -116,7 +116,13 @@ export default function Sidebar({
                   color: "#0A84FF",
                 }}
               >
-                {Math.round(((user?.messageCount || 0) / (user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000))) * 100)}%
+                {Math.round(
+                  ((user?.messageCount || 0) /
+                    (user?.messageLimit ||
+                      (user?.plan === "Gratuit" ? 10 : 1000))) *
+                    100,
+                )}
+                %
               </span>
             </div>
             <p className="text-xs" style={{ color: "#555555" }}>
@@ -135,12 +141,16 @@ export default function Sidebar({
             border: "1px solid rgba(10, 132, 255, 0.2)",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(10, 132, 255, 0.15)";
-            (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.4)";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "rgba(10, 132, 255, 0.15)";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(10, 132, 255, 0.4)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(10, 132, 255, 0.1)";
-            (e.currentTarget as HTMLElement).style.borderColor = "rgba(10, 132, 255, 0.2)";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "rgba(10, 132, 255, 0.1)";
+            (e.currentTarget as HTMLElement).style.borderColor =
+              "rgba(10, 132, 255, 0.2)";
           }}
         >
           <Plus size={16} />
@@ -307,11 +317,13 @@ export default function Sidebar({
             border: "1px solid rgba(255, 255, 255, 0.05)",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255, 255, 255, 0.03)";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "rgba(255, 255, 255, 0.03)";
             (e.currentTarget as HTMLElement).style.color = "#999999";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
+            (e.currentTarget as HTMLElement).style.backgroundColor =
+              "transparent";
             (e.currentTarget as HTMLElement).style.color = "#666666";
           }}
         >

@@ -127,7 +127,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                   avatar: userData.avatar || "👤",
                   avatarType: userData.avatarType || "emoji",
                   messageCount: userData.messageCount || 0,
-                  messageLimit: userData.messageLimit || getDefaultMessageLimit(userPlan as Plan),
+                  messageLimit:
+                    userData.messageLimit ||
+                    getDefaultMessageLimit(userPlan as Plan),
                 };
                 setUser(newUser);
 
@@ -333,9 +335,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       // Calculate message limit based on plan
       const messageLimitMap: Record<Plan, number> = {
-        "Gratuit": 100,
-        "Plus": 5000,
-        "Entreprise": 100000,
+        Gratuit: 100,
+        Plus: 5000,
+        Entreprise: 100000,
       };
 
       const messageLimit = messageLimitMap[plan];
@@ -344,7 +346,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       await setDoc(
         doc(db, "users", user.id),
         { plan, messageLimit, messageCount: user.messageCount || 0 },
-        { merge: true }
+        { merge: true },
       );
 
       // Update local state

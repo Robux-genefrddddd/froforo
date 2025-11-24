@@ -75,7 +75,8 @@ export default function LicenseDialog({ isOpen, onClose }: LicenseDialogProps) {
         style={{
           backgroundColor: "#0A0A0A",
           borderColor: "#1A1A1A",
-          boxShadow: "0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(10, 132, 255, 0.1)",
+          boxShadow:
+            "0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(10, 132, 255, 0.1)",
         }}
       >
         <div className="mb-8">
