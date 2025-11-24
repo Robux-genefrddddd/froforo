@@ -274,15 +274,29 @@ export default function Sidebar({
       {/* Bottom Section - Plan Card */}
       <div className="px-4 py-4 border-t" style={{ borderColor: "#1A1A1A" }}>
         <div
-          className="rounded-lg overflow-hidden p-3 text-center"
+          className="rounded-xl overflow-hidden p-4 text-center transition-all duration-200"
           style={{
-            backgroundColor: "#111111",
-            border: "1px solid #1A1A1A",
-            boxShadow: "0 0 12px rgba(255, 255, 255, 0.03)",
+            backgroundColor: user?.plan === "Gratuit" ? "rgba(10, 132, 255, 0.08)" : "rgba(10, 132, 255, 0.12)",
+            border: "1px solid rgba(10, 132, 255, 0.3)",
+            boxShadow: "0 0 16px rgba(10, 132, 255, 0.15)",
           }}
         >
-          <span className="text-xs font-semibold" style={{ color: "#FFFFFF" }}>
+          <div className="mb-2">
+            <span
+              className="inline-block text-xs font-semibold px-2 py-1 rounded-md"
+              style={{
+                backgroundColor: "rgba(10, 132, 255, 0.2)",
+                color: "#0A84FF",
+              }}
+            >
+              {user?.messageCount || 0}/{user?.messageLimit || (user?.plan === "Gratuit" ? 10 : 1000)}
+            </span>
+          </div>
+          <span className="text-sm font-bold block" style={{ color: "#FFFFFF" }}>
             Plan: {user?.plan || "Gratuit"}
+          </span>
+          <span className="text-xs block mt-1" style={{ color: "#999999" }}>
+            {user?.plan === "Gratuit" ? "Free" : "Premium"}
           </span>
         </div>
 
