@@ -1,16 +1,9 @@
 {
   "buildCommand": "npm run build:client",
   "outputDirectory": "dist/spa",
-  "env": [
-    "FIREBASE_PROJECT_ID",
-    "FIREBASE_PRIVATE_KEY",
-    "FIREBASE_CLIENT_EMAIL",
-    "PING_MESSAGE",
-    "XAI_API_KEY"
-  ],
   "rewrites": [
     {
-      "source": "/:path*",
+      "source": "/(?!api).*",
       "destination": "/index.html"
     }
   ],
